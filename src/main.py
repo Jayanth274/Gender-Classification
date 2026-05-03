@@ -22,18 +22,15 @@ prediction_history = defaultdict(lambda: deque(maxlen=10))
 
 face_mesh = None
 
-# ==========================================================
 # Configuration
-# ==========================================================
+
 FACE_MODEL_PATH = "models/yolov8n-face.pt"
 GENDER_MODEL_PATH = "models/fairface_gender.onnx"
 
 CONF_THRESHOLD = 0.65
 MARGIN_THRESHOLD = 0.20
 
-# ==========================================================
 # Model Loading
-# ==========================================================
 
 def load_models():
 
@@ -52,9 +49,7 @@ def load_models():
     return face_model, gender_session, input_name, output_name
 
 
-# ==========================================================
 # Face Alignment
-# ==========================================================
 
 def align_face(face):
 
@@ -94,9 +89,7 @@ def align_face(face):
     return aligned
 
 
-# ==========================================================
 # Face Detection
-# ==========================================================
 
 def detect_faces(face_model, frame):
 
@@ -113,9 +106,7 @@ def detect_faces(face_model, frame):
     return boxes
 
 
-# ==========================================================
 # Preprocessing
-# ==========================================================
 
 def preprocess_face(face):
 
@@ -135,9 +126,7 @@ def preprocess_face(face):
     return face
 
 
-# ==========================================================
 # Gender Classification
-# ==========================================================
 
 def classify_face(session, input_name, output_name, face):
 
@@ -157,9 +146,7 @@ def classify_face(session, input_name, output_name, face):
     return ("Male" if male_prob > female_prob else "Female"), confidence
 
 
-# ==========================================================
 # Frame Processing
-# ==========================================================
 
 def process_frame(frame, models):
 
@@ -188,9 +175,7 @@ def process_frame(frame, models):
     return frame
 
 
-# ==========================================================
 # Modes
-# ==========================================================
 
 def run_image(path, models, detect_mode):
 
@@ -230,9 +215,7 @@ def run_live(models, detect_mode):
     cv2.destroyAllWindows()
 
 
-# ==========================================================
 # Main
-# ==========================================================
 
 def main():
 
